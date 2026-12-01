@@ -93,4 +93,23 @@ class ProjectController extends Controller
             ->route('projects.index')
             ->with('success', 'Proyek berhasil dihapus.');
     }
+
+    public function rate(Request $request, Project $project): RedirectResponse
+    {
+        $validated = $request->validate([
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'rating_review' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $project->update([
+            'rating' => $validated['rating'],
+            'rating_review' => isset($validated['rating_review'])
+                ? trim(strip_tags($validated['rating_review']))
+                : null,
+        ]);
+
+        return redirect()
+            ->route('projects.show', $project)
+            ->with('success', 'Rating proyek berhasil disimpan.');
+    }
 }

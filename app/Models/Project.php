@@ -18,6 +18,8 @@ class Project extends Model
         'budget',
         'deadline',
         'status',
+        'rating',
+        'rating_review',
     ];
 
     protected function casts(): array

@@ -1,5 +1,5 @@
 <?php
-
+// Route utama proyek GarudaHub - branch fawaid
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
